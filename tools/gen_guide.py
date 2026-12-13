@@ -26,7 +26,10 @@ from pathlib import Path
 
 # ────────────────────────────────────────────────────────── 기본 유틸
 def esc(s) -> str:
-    return html.escape("" if s is None else str(s), quote=True)
+    # DATA 안에 이미 HTML 엔티티로 들어온 이름(&lt; 등)이 있어도 한 번만 이스케이프되도록
+    # 먼저 엔티티를 문자로 되돌린 뒤 다시 이스케이프한다(이중 이스케이프 방지).
+    txt = "" if s is None else str(s)
+    return html.escape(html.unescape(txt), quote=True)
 
 
 def fmt(n) -> str:
@@ -304,20 +307,32 @@ def routes_json_sections(rj) -> list:
     if not rj or not rj.get("routes"):
         return []
     rs = rj["routes"]
+    has_times = any(r.get("first") and r.get("last") for r in rs)
+    n_missing = sum(1 for r in rs if not (r.get("first") and r.get("last")))
     rows = []
     for r in rs:
         cs = [c for c in (r.get("cs") or []) if isinstance(c, dict)]
         f0 = cs[0].get("f") if cs else r.get("from")
         t0 = cs[0].get("t") if cs else r.get("to")
         nst = sum(len(c.get("stops") or []) for c in cs)
-        rows.append([r.get("no"), r.get("type"), r.get("first") if r.get("first") else f0,
-                     r.get("last") if r.get("last") else t0, nst])
-    note = "노선 " + fmt(len(rs)) + "개와 정류장 " + fmt(sum(x[4] for x in rows)) + "곳입니다."
+        if has_times:
+            # 첫차·막차는 노선 기점 출발 시각이다. 자료에 없으면 빈 칸 대신 'TAGO 미제공'.
+            first = r.get("first") or "TAGO 미제공"
+            last = r.get("last") or "TAGO 미제공"
+            rows.append([r.get("no"), r.get("type"), first, last,
+                         nst if nst else "확인 안내"])
+        else:
+            rows.append([r.get("no"), r.get("type"), f0 or "확인 안내", t0 or "확인 안내", nst])
+    note = "노선 " + fmt(len(rs)) + "개와 정류장 " + fmt(sum((x[4] if isinstance(x[4], int) else 0) for x in rows)) + "곳입니다."
     if rj.get("updated"):
         note += f" 자료 기준 {rj['updated']}."
     if rj.get("source"):
         note += f" 출처: {rj['source']}."
-    head = ["노선", "종류", "기점", "종점", "정류장"]
+    if has_times:
+        note += " 첫차·막차는 노선 기점 출발 시각 기준입니다."
+        if n_missing:
+            note += f" 공개 자료에 출발 시각이 등록되지 않은 노선 {fmt(n_missing)}개는 ‘TAGO 미제공’으로 적었으니 정류장 시간표나 실시간 버스 위치로 확인하세요."
+    head = ["노선", "종류", "첫차", "막차", "정류장"] if has_times else ["노선", "종류", "기점", "종점", "정류장"]
     html = _table(head, rows)
     # 노선별 정류장 순서
     det = ['<h3>노선별 정류장 순서</h3>']
