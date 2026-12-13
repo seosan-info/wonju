@@ -1573,7 +1573,7 @@ footer .fupd{margin:0 0 7px;font-size:11.3px;line-height:1.5;color:var(--muted2)
         <button class="install hero-install" id="installBtn" type="button" aria-label="홈 화면에 추가"><span class="hi-ic" aria-hidden="true">📲</span><span class="hi-tx">홈 화면 추가</span><span class="hi-st" aria-hidden="true">설치</span></button>
       </div>
       <div class="hero-hubrow">
-        <a class="hero-hub" href="/gangwon/?me=1" data-hub-back="https://seosan-info.github.io/gangwon/" aria-label="강원 통합생활정보로 이동">
+        <a class="hero-hub" href="/gangwon/" data-hub-back="https://seosan-info.github.io/gangwon/" aria-label="강원 통합생활정보로 이동">
           <span class="hb-ic" aria-hidden="true">🏠</span><span class="hb-tx">강원 통합생활정보</span><span class="hb-ar" aria-hidden="true">→</span>
         </a>
         <div class="favwrap">
@@ -2188,7 +2188,7 @@ function evMatch(e, m){
   if (m !== 'all' && evMonthsOf(e).indexOf(m) < 0) return false;
   return true;
 }
-const EV_SUBS = ['축제·행사', '공연'];
+const EV_SUBS = ['축제·행사', '공연', '전시'];
 function evSubMatch(e, t){ return t === 'all' || e.tlabel === t; }
 /* 소분류 칩 숫자 — 지금 고른 달(state.evm) 기준 */
 function evSubCount(t){ return EVENTS.filter(e => evSubMatch(e, t) && evMatch(e, state.evm)).length; }
@@ -2271,7 +2271,7 @@ function renderSubs(){
   }
   if (state.tier === 'events'){
     el.subs.classList.add('on');
-    const subs = EV_SUBS.map(t => [t, t, evSubCount(t), state.evt === t]);
+    const subs = EV_SUBS.map(t => [t, t, evSubCount(t), state.evt === t]).filter(x => x[2] > 0 || x[3]);
     const months = MONTHS.map(m => [m, ymLabel(m), evMonthCount(m), state.evm === m]);
     el.subs.innerHTML = chipRow(null, months, 'm', 'evmon') + chipRow(null, subs, 't', 'evmon');
     return;
@@ -2387,12 +2387,16 @@ function kidCard(k){
 }
 
 function eventCard(e){
-  const m = e.kind === 'festival' ? META.festival : META.perf;
-  const kindBadge = e.kind === 'festival'
+  /* 배지 라벨·기간/일시·링크 문구를 tlabel 기준으로 통일 — 소분류 칩과 100% 일치 (2026-12-14) */
+  const isFest = e.tlabel ? e.tlabel === '축제·행사'
+    : (e.kind === 'festival' || e.kind === 'fest' || e.kind === 'exp' || e.kind === 'market');
+  const isExh = !isFest && (e.tlabel ? e.tlabel === '전시' : (e.kind === 'exh' || e.kind === 'exhibition' || !!e.exh));
+  const m = isFest ? META.festival : META.perf;
+  const kindBadge = isFest
     ? `<span class="badge fest">${svg('star')}축제·행사</span>`
-    : `<span class="badge perf">${svg('ev')}${e.tlabel === '전시' ? '전시' : '공연'}</span>`;
+    : `<span class="badge perf">${svg('ev')}${isExh ? '전시' : '공연'}</span>`;
   const rows = [];
-  rows.push(`<div><dt>${(e.kind === 'festival' || e.exh) ? '기간' : '일시'}</dt><dd>${e.period}</dd></div>`);
+  rows.push(`<div><dt>${(isFest || isExh) ? '기간' : '일시'}</dt><dd>${e.period}</dd></div>`);
   if (e.time) rows.push(`<div><dt>시간</dt><dd>${e.time}</dd></div>`);
   const place = [e.venue, e.hall].filter(Boolean).join(' · ') + (e.address ? ` <span class="jibun">${e.address}</span>` : '');
   rows.push(`<div><dt>장소</dt><dd>${place}</dd></div>`);
@@ -2400,13 +2404,13 @@ function eventCard(e){
   if (e.fee) rows.push(`<div><dt>요금</dt><dd>${e.fee}</dd></div>`);
   if (e.drive_min) rows.push(`<div><dt>차량</dt><dd>약 ${e.drive_min}분</dd></div>`);
   const monthChip = evMonthsOf(e).map(x => ymLabel(x)).join('·');
-  const linkLabel = (e.kind === 'festival' || e.exh) ? '공식 안내' : '공식 안내·예매';
+  const linkLabel = (isFest || isExh) ? '공식 안내' : '공식 안내·예매';
   return `<article class="card" data-cat="events" data-g="${e.kind}" style="--c:${m.c};--tint:${m.tint}">
     <div class="card-top">
       <span class="ico">${svg(m.icon)}</span>
       <div class="card-id"><h3>${e.name}</h3><span class="chip">${e.region} · ${e.venue}</span></div>
     </div>
-    <div class="badges">${kindBadge}<span class="badge">${monthChip}</span></div>
+    <div class="badges">${kindBadge}${monthChip ? `<span class="badge">${monthChip}</span>` : ''}</div>
     <dl class="facts">${rows.join('')}</dl>
     ${e.desc ? `<p class="desc">${e.desc}</p>` : ''}
     ${e.status ? `<p class="desc" style="color:var(--muted2);font-size:12.3px">${e.status}</p>` : ''}
