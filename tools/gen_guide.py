@@ -224,7 +224,10 @@ def site_info(repo: Path, data: dict) -> dict:
     src = (repo / "index.html").read_text(encoding="utf-8")
     m = re.search(r"<title>(.*?)</title>", src, re.S)
     title = re.sub(r"\s+", " ", m.group(1)).strip() if m else repo.name
-    label = re.split(r"\s+[—–|]\s+", title)[0].strip()
+    # 2026-12-14 — <title> 이 검색 키워드형("춘천시 심야약국·… 생활정보 | …")으로 바뀌어
+    # 제목에서 지역명을 잘라내면 브랜드가 깨진다. og:site_name 을 우선 사용한다.
+    sm = re.search(r'<meta property="og:site_name" content="(.*?)"', src)
+    label = re.sub(r"\s+", " ", sm.group(1)).strip() if sm else re.split(r"\s+[—–|]\s+", title)[0].strip()
     for suf in (" 생활정보", "생활정보"):
         if label.endswith(suf):
             label = label[: -len(suf)].strip()
@@ -244,7 +247,10 @@ def site_info(repo: Path, data: dict) -> dict:
         or meta.get("deals_updated")
         or ""
     )
-    return {"label": label, "title": title, "about": about, "base": base, "updated": updated}
+    bm = re.search(r'<meta property="og:site_name" content="(.*?)"', src)
+    brand = re.sub(r"\s+", " ", bm.group(1)).strip() if bm else f"{label} 생활정보"
+    return {"label": label, "title": title, "about": about, "base": base,
+            "updated": updated, "brand": brand}
 
 
 # ────────────────────────────────────────────────────────── 탭 구성
@@ -378,7 +384,7 @@ class Site:
         self.info = site_info(repo, self.data)
         self.label = self.info["label"]
         self.title = self.info["title"]
-        self.display = re.split(r"\s+[—–|]\s+", self.title)[0].strip()
+        self.display = self.info.get("brand") or re.split(r"\s+[—–|]\s+", self.title)[0].strip()
         self.about = self.info["about"]
         self.base = self.info["base"]
         self.updated = self.info["updated"]
@@ -628,7 +634,7 @@ def render_page(site: Site, path: str, title: str, desc: str, h1: str, lead: str
 <body>
 <header class="top"><div class="wrap">
 <a class="back" href="{back}">← {esc(site.label)} 생활정보 열기</a>
-<p class="site">{esc(getattr(site, "display", site.title))}</p>
+<p class="site">{esc(site.display)}</p>
 </div></header>
 <main><div class="wrap">
 <h1>{esc(h1)}</h1>
