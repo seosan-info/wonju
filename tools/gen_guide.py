@@ -888,7 +888,7 @@ def build_guide_home(site: Site, tabs: list):
                 rows.append(f'<p class="meta">{esc(" · ".join(bits))}</p>')
             if isinstance(k.get("min"), (int, float)):
                 rows.append(f'<p class="hours">🚗 차로 약 {int(k["min"])}분</p>')
-            if k.get("fee"):
+            if k.get("fee") and k["fee"] not in ("현장 확인", "확인 안내"):
                 rows.append(f'<p class="fee">💳 {esc(k["fee"])}</p>')
             rows.append("</li>")
             body.append("\n".join(rows))
@@ -1076,7 +1076,7 @@ def build_trip_page(site: Site, tabs: list):
                 out.append(f'<p class="meta">🚗 {esc(dm)}</p>')
             if k.get("hours"):
                 out.append(f'<p class="hours">🕒 {esc(k["hours"])}</p>')
-            if k.get("fee"):
+            if k.get("fee") and k["fee"] not in ("현장 확인", "확인 안내"):
                 out.append(f'<p class="fee">💳 {esc(k["fee"])}</p>')
             if k.get("desc"):
                 out.append(f'<p class="desc">{esc(k["desc"])}</p>')
@@ -1515,7 +1515,7 @@ def build_dong_page(site: Site, nm: str):
                 out.append(f'<p class="meta">{esc(" · ".join(kb))}</p>')
             if isinstance(k.get("min"), (int, float)):
                 out.append(f'<p class="hours">🚗 차로 약 {int(k["min"])}분</p>')
-            if k.get("fee"):
+            if k.get("fee") and k["fee"] not in ("현장 확인", "확인 안내"):
                 out.append(f'<p class="fee">💳 {esc(k["fee"])}</p>')
             if k.get("desc"):
                 out.append(f'<p class="desc">{esc(k["desc"])}</p>')
