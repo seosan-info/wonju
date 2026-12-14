@@ -1606,7 +1606,7 @@ footer .fupd{margin:0 0 7px;font-size:11.3px;line-height:1.5;color:var(--muted2)
     <div class="hero-card">
       <div class="hero-titlerow">
         <h1><span class="mark">원주 생활정보</span></h1>
-        <button class="install hero-install" id="installBtn" type="button" aria-label="홈 화면에 추가"><span class="hi-ic" aria-hidden="true">📲</span><span class="hi-tx">홈 화면 추가</span><span class="hi-st" aria-hidden="true">설치</span></button>
+        <div class="hero-acts"><button class="install hero-install" id="installBtn" type="button" aria-label="홈 화면에 추가"><span class="hi-ic" aria-hidden="true">📲</span><span class="hi-tx">홈 화면 추가</span><span class="hi-st" aria-hidden="true">설치</span></button><button class="hero-share" id="heroShare" type="button" aria-label="공유하기" title="공유하기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5.2" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="18.8" r="2.6"/><path d="M8.35 10.75 15.65 6.45"/><path d="M8.35 13.25l7.3 4.3"/></svg></button></div>
       </div>
       <div class="hero-hubrow">
         <a class="hero-hub" href="/gangwon/" data-hub-back="https://seosan-info.github.io/gangwon/" aria-label="강원 통합생활정보로 이동">
@@ -1620,6 +1620,16 @@ footer .fupd{margin:0 0 7px;font-size:11.3px;line-height:1.5;color:var(--muted2)
     </div>
   </div>
 </header>
+<div class="wrap xmasrow">
+  <a class="xmasbar" id="xmasbar" href="./special.html" aria-label="크리스마스·연휴 특집 — 아이랑 실내 나들이와 문 여는 병원·약국 보기">
+    <span class="xb-ico" aria-hidden="true">🎄</span>
+    <span class="xb-tx">
+      <b>크리스마스·연말연시, 아이랑 실내 나들이</b>
+      <i>연휴 문 여는 병원·약국까지 한 번에</i>
+    </span>
+    <span class="xb-go">보기 <span aria-hidden="true">→</span></span>
+  </a>
+</div>
 
 <div class="toolbar">
   <div class="wrap">
@@ -5879,6 +5889,65 @@ function passQuery(url){
   font-weight:800;letter-spacing:-.03em;cursor:pointer;white-space:nowrap;box-shadow:0 2px 6px rgba(31,107,82,.24)}
 .martcal .mc-btn:active{transform:translateY(1px)}
 .martcal .mc-btn[data-done]{background:#e8f2ec;color:#155141;box-shadow:none}
+
+/* ── 히어로 공유 버튼 (2026-12-14, 합동 비서실 공통) ───────────────── */
+.hero-acts{display:flex;align-items:stretch;gap:6px;flex:0 0 auto}
+.hero-acts .install{margin:0}
+.hero-share{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:27px;min-width:27px;
+  padding:0;border-radius:999px;cursor:pointer;background:rgba(255,255,255,.92);border:1px solid rgba(255,255,255,.72);
+  color:var(--ink,#16211c);box-shadow:0 1px 3px rgba(0,0,0,.16);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  transition:background .16s,border-color .16s,color .16s,transform .16s,box-shadow .16s}
+.hero-share svg{width:14px;height:14px;display:block}
+.hero-share:hover{background:#fff;color:var(--green-d,#155141)}
+.hero-share:active{transform:translateY(1px)}
+.hero-share:focus-visible{outline:2px solid var(--green,#1f6b52);outline-offset:2px}
+.shtoast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,10px);z-index:9999;max-width:min(92vw,420px);
+  padding:10px 14px;border-radius:12px;background:rgba(22,33,28,.94);color:#fff;font-size:13px;font-weight:700;
+  line-height:1.45;text-align:center;word-break:keep-all;opacity:0;pointer-events:none;
+  transition:opacity .2s,transform .2s;box-shadow:0 6px 20px rgba(0,0,0,.22)}
+.shtoast.on{opacity:1;transform:translate(-50%,0)}
+.shfall{position:fixed;inset:0;z-index:9998;display:none;align-items:flex-end;justify-content:center;background:rgba(15,22,19,.44)}
+.shfall.on{display:flex}
+.shfall .shcard{width:100%;max-width:480px;background:#fff;border-radius:16px 16px 0 0;
+  padding:14px 14px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(0,0,0,.18)}
+.shfall .shhd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px}
+.shfall .shhd b{font-size:14px;font-weight:800;color:var(--ink,#16211c)}
+.shfall .shx{flex:0 0 auto;border:0;background:#eef1ec;color:var(--ink2,#3d4a44);width:28px;height:28px;
+  border-radius:999px;font-size:16px;line-height:1;cursor:pointer}
+.shfall textarea{width:100%;height:124px;border:1px solid var(--line,#e3e7e1);border-radius:10px;padding:10px;
+  font:inherit;font-size:12.5px;line-height:1.55;color:var(--ink,#16211c);resize:none;background:#fafbf8}
+.shfall .shrow{display:flex;gap:8px;margin:10px 0 0}
+.shfall .shbtn{flex:1 1 0;height:44px;border:1px solid var(--line,#e3e7e1);border-radius:11px;background:#fff;
+  font:inherit;font-size:13.5px;font-weight:800;color:var(--ink,#16211c);cursor:pointer}
+.shfall .shbtn.pri{background:var(--green,#1f6b52);border-color:var(--green,#1f6b52);color:#fff}
+@media (max-width:560px){.hero-share{width:26px;min-width:26px}}
+/* ── 크리스마스·연말연시 띠배너 (2026-12-14, 합동 비서실 공통) ─────── */
+.xmasrow{padding:12px 0 0}
+.xmasrow[hidden]{display:none}
+.xmasbar{position:relative;display:flex;align-items:center;gap:10px;overflow:hidden;text-decoration:none;
+  padding:10px 12px;border-radius:13px;border:1px solid #d6e6dc;color:var(--ink,#16211c);
+  background:linear-gradient(120deg,#eef6f0 0%,#f7f3e6 55%,#fdeee6 100%);box-shadow:0 1px 2px rgba(22,33,28,.05)}
+.xmasbar::after{content:"";position:absolute;top:0;left:-45%;width:40%;height:100%;
+  background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.72) 50%,rgba(255,255,255,0));
+  transform:skewX(-14deg);animation:xbShine 4.2s ease-in-out infinite;pointer-events:none}
+@keyframes xbShine{0%{left:-45%}55%{left:115%}100%{left:115%}}
+.xmasbar .xb-ico{flex:0 0 auto;font-size:19px;line-height:1}
+.xmasbar .xb-tx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+.xmasbar .xb-tx b{display:block;font-size:13.4px;font-weight:800;letter-spacing:-.03em;line-height:1.32;
+  color:#155141;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xmasbar .xb-tx i{display:block;font-style:normal;font-size:11.6px;font-weight:600;color:#6b7566;
+  letter-spacing:-.02em;line-height:1.32;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xmasbar .xb-go{flex:0 0 auto;display:inline-flex;align-items:center;gap:3px;height:28px;padding:0 11px;
+  border-radius:999px;background:var(--green,#1f6b52);color:#fff;font-size:11.9px;font-weight:800;
+  letter-spacing:-.02em;white-space:nowrap}
+.xmasbar:active{transform:translateY(1px)}
+@media (max-width:400px){
+  .xmasbar{padding:9px 10px;gap:8px}
+  .xmasbar .xb-tx b{font-size:12.6px}
+  .xmasbar .xb-tx i{font-size:11px}
+  .xmasbar .xb-go{padding:0 9px;font-size:11.4px}
+}
+@media (prefers-reduced-motion:reduce){.xmasbar::after{animation:none;display:none}}
 </style>
 <script id="sharepilot-js" data-sharepilot="1">
 /* ── 공유 버튼 (2026-12-14) ──────────────────────────────────────────
@@ -5947,6 +6016,172 @@ function passQuery(url){
     }
     copyLink();
   });
+})();
+</script>
+
+<script id="hero-share-js" data-hero-share="1">
+/* ── 히어로 공유 버튼 (2026-12-14, 합동 비서실 공통) ──────────────────
+   · 모바일: navigator.share(카카오톡·문자·밴드) → 실패하면 링크 복사
+   · PC: 요약 문구를 클립보드로 복사하고 토스트 안내 → 안 되면 입력 시트
+   · 문구는 화면 자료(PLACES·KIDS·EVENTS·DEALS)에서 그때그때 세어 만든다. */
+(function(){
+  var btn = document.getElementById('heroShare');
+  if (!btn) return;
+  var REGION = '원주시', SITE = 'https://seosan-info.github.io/wonju/';
+
+  var toastEl = null, toastTimer = null;
+  function toast(msg){
+    if (!toastEl){
+      toastEl = document.createElement('div');
+      toastEl.className = 'shtoast';
+      toastEl.setAttribute('role', 'status');
+      toastEl.setAttribute('aria-live', 'polite');
+      document.body.appendChild(toastEl);
+    }
+    toastEl.textContent = msg;
+    toastEl.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('on'); }, 2400);
+  }
+
+  function kst(){ return new Date(Date.now() + 9 * 3600e3); }
+  function p2(n){ return (n < 10 ? '0' : '') + n; }
+  function dayKey(dt){ return dt.getUTCFullYear() + '-' + p2(dt.getUTCMonth() + 1) + '-' + p2(dt.getUTCDate()); }
+
+  function count(fn, list){
+    try { return (list || []).filter(fn).length; } catch (e) { return 0; }
+  }
+  function counts(){
+    var out = {};
+    try {
+      var PL = (typeof PLACES !== 'undefined' ? PLACES : null) || [];
+      var KD = (typeof KIDS !== 'undefined' ? KIDS : null) || [];
+      var EV = (typeof EVENTS !== 'undefined' ? EVENTS : null) || [];
+      var DL = (typeof DEALS !== 'undefined' ? DEALS : null) || [];
+      out.clinic = count(function(x){ return x.g === 'clinic' || x.g === 'pharm'; }, PL);
+      out.holiday = count(function(x){ return !!x.holiday; }, PL);
+      out.kids = KD.length;
+      var t0 = kst();
+      var from = dayKey(new Date(Date.UTC(t0.getUTCFullYear(), t0.getUTCMonth(), t0.getUTCDate())));
+      var to = dayKey(new Date(Date.UTC(t0.getUTCFullYear(), t0.getUTCMonth(), t0.getUTCDate() + 7)));
+      out.events = count(function(x){ return x.a && x.b && x.a <= to && x.b >= from; }, EV);
+      out.deals = DL.length;
+    } catch (e) {}
+    return out;
+  }
+
+  function summary(){
+    var c = counts(), t = kst();
+    var day = ['일', '월', '화', '수', '목', '금', '토'][t.getUTCDay()];
+    var lines = ['[' + REGION + ' 생활정보] ' + (t.getUTCMonth() + 1) + '월 ' + t.getUTCDate() + '일(' + day + ') 기준'];
+    if (c.clinic)  lines.push('· 병의원·약국 ' + c.clinic + '곳');
+    if (c.holiday) lines.push('· 야간·휴일 진료 ' + c.holiday + '곳');
+    if (c.kids)    lines.push('· 아이 나들이 ' + c.kids + '곳');
+    if (c.events)  lines.push('· 이번 주말 축제·공연 ' + c.events + '건');
+    if (c.deals)   lines.push('· ' + (t.getUTCMonth() + 1) + '월 할인·이벤트 ' + c.deals + '개 브랜드');
+    lines.push('👉 ' + SITE);
+    return lines.join('\n');
+  }
+
+  function legacyCopy(text){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:-1000px;left:0;opacity:0';
+      document.body.appendChild(ta); ta.select();
+      try { ta.setSelectionRange(0, text.length); } catch (e) {}
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  var sheet = null;
+  function openSheet(text){
+    if (!sheet){
+      sheet = document.createElement('div');
+      sheet.className = 'shfall';
+      sheet.innerHTML = '<div class="shcard" role="dialog" aria-modal="true" aria-label="공유 문구">'
+        + '<div class="shhd"><b>공유 문구</b><button class="shx" type="button" aria-label="닫기">×</button></div>'
+        + '<textarea readonly aria-label="공유할 문구"></textarea>'
+        + '<div class="shrow"><button class="shbtn" data-act="close" type="button">닫기</button>'
+        + '<button class="shbtn pri" data-act="copy" type="button">복사하기</button></div></div>';
+      document.body.appendChild(sheet);
+      sheet.addEventListener('click', function(ev){
+        var el = ev.target;
+        if (el === sheet || (el.getAttribute && el.getAttribute('data-act') === 'close')){
+          sheet.classList.remove('on'); return;
+        }
+        if (el.getAttribute && el.getAttribute('data-act') === 'copy'){
+          var tx = sheet.querySelector('textarea');
+          tx.focus(); tx.select();
+          var done = legacyCopy(tx.value);
+          if (!done){ try { tx.setSelectionRange(0, tx.value.length); } catch (e) {} }
+          toast(done ? '복사했어요. 카톡·단톡방에 붙여넣기 하세요' : '문구를 길게 눌러 복사해 주세요');
+          if (done) sheet.classList.remove('on');
+        }
+      });
+    }
+    var ta = sheet.querySelector('textarea');
+    ta.value = text;
+    sheet.classList.add('on');
+    try { ta.focus(); ta.select(); } catch (e) {}
+  }
+
+  function copy(text){
+    var okMsg = '복사했어요. 카톡·단톡방에 붙여넣기 하세요';
+    var fail = function(){ openSheet(text); };
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext){
+      try {
+        navigator.clipboard.writeText(text).then(function(){ toast(okMsg); }, function(){ fail(); });
+        return;
+      } catch (e) {}
+    }
+    if (legacyCopy(text)) toast(okMsg); else fail();
+  }
+
+  function nativeShare(){
+    if (!navigator.share) return false;
+    return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
+  }
+
+  btn.addEventListener('click', function(){
+    var text = summary();
+    if (nativeShare()){
+      try {
+        var p = navigator.share({ title: '[' + REGION + ' 생활정보] 오늘의 요약', text: text });
+        if (p && p.then) p.then(function(){}, function(err){
+          if (err && err.name === 'AbortError') return;
+          copy(text);
+        });
+        return;
+      } catch (e) {}
+    }
+    copy(text);
+  });
+})();
+</script>
+<script id="xmas-bar-js" data-xmas-bar="1">
+/* ── 크리스마스·연말연시 띠배너 노출 제어 (2026-12-14) ────────────────
+   · 12/24·12/25·12/31·1/1 에만 보이고, 그 밖의 날은 DOM 에서 뺀다.
+   · 미리 보려면 주소 뒤에 ?special=1 */
+(function(){
+  var bar = document.getElementById('xmasbar');
+  if (!bar) return;
+  var row = bar.parentNode;
+  var n = new Date(Date.now() + 9 * 3600e3);
+  var m = n.getUTCMonth() + 1, dd = n.getUTCDate();
+  var show = (m === 12 && (dd === 24 || dd === 25 || dd === 31)) || (m === 1 && dd === 1);
+  if (!/[?&]special=1(&|$)/.test(location.search || '')){
+    if (!show){ if (row && row.parentNode) row.parentNode.removeChild(row); return; }
+  }
+  if (m === 12 && dd === 25){
+    var b = bar.querySelector('.xb-tx b');
+    if (b) b.textContent = '메리 크리스마스, 아이랑 실내 나들이';
+  } else if (m === 12 && dd === 31 || (m === 1 && dd === 1)){
+    var b2 = bar.querySelector('.xb-tx b');
+    if (b2) b2.textContent = '연말연시, 아이랑 실내 나들이';
+  }
 })();
 </script>
 </body>
